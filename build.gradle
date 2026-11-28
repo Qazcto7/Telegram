@@ -40,6 +40,9 @@ subprojects {
 
     if (project.projectDir.absolutePath.contains('/TMessagesProj_Modules/media/')) {
         project.plugins.withId('com.android.library') {
+            project.androidComponents.finalizeDsl { ext ->
+                ext.defaultConfig.consumerProguardFiles.removeIf { File f -> !f.exists() }
+            }
             project.android {
                 if (namespace == null) {
                     def manifestFile = file("${project.projectDir}/src/main/AndroidManifest.xml")
